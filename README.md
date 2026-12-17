@@ -5,7 +5,7 @@ Conditional selection types for **Pure** primitives — select between two value
 [![.NET build & test](https://github.com/kudima03/Pure.Primitives.Choices/actions/workflows/build-and-test.yml/badge.svg?branch=main)](https://github.com/kudima03/Pure.Primitives.Choices/actions/workflows/build-and-test.yml)
 [![Build and Deploy](https://github.com/kudima03/Pure.Primitives.Choices/actions/workflows/publish-nuget.yml/badge.svg?branch=main)](https://github.com/kudima03/Pure.Primitives.Choices/actions/workflows/publish-nuget.yml)
 [![NuGet](https://img.shields.io/nuget/v/Pure.Primitives.Choices)](https://www.nuget.org/packages/Pure.Primitives.Choices)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
 
 ## Overview
 

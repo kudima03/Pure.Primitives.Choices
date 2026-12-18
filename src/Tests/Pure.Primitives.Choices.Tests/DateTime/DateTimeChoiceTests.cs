@@ -80,6 +80,32 @@ public sealed record DateTimeChoiceTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DateTimeChoice(
+                new True(),
+                new RandomDateTime(),
+                new RandomDateTime()
+            ).Equals(
+                new DateTimeChoice(new True(), new RandomDateTime(), new RandomDateTime())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DateTimeChoice(
+                new True(),
+                new RandomDateTime(),
+                new RandomDateTime()
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

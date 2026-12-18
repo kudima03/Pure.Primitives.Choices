@@ -21,6 +21,11 @@ public sealed record GuidChoice : IGuid
     public System.Guid GuidValue =>
         _condition.BoolValue ? _valueOnTrue.GuidValue : _valueOnFalse.GuidValue;
 
+    public bool Equals(GuidChoice? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

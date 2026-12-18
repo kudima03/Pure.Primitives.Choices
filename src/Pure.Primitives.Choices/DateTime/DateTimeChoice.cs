@@ -46,6 +46,11 @@ public sealed record DateTimeChoice : IDateTime
     public INumber<ushort> Nanosecond =>
         _condition.BoolValue ? _valueOnTrue.Nanosecond : _valueOnFalse.Nanosecond;
 
+    public bool Equals(DateTimeChoice? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -36,6 +36,26 @@ public sealed record DateChoiceTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DateChoice(new True(), new RandomDate(), new RandomDate()).Equals(
+                new DateChoice(new True(), new RandomDate(), new RandomDate())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DateChoice(new True(), new RandomDate(), new RandomDate()).Equals(
+                new object()
+            )
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

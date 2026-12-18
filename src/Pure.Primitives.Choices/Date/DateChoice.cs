@@ -28,6 +28,11 @@ public sealed record DateChoice : IDate
     public INumber<ushort> Year =>
         _condition.BoolValue ? _valueOnTrue.Year : _valueOnFalse.Year;
 
+    public bool Equals(DateChoice? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

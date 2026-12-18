@@ -66,6 +66,26 @@ public sealed record TimeChoiceTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new TimeChoice(new True(), new RandomTime(), new RandomTime()).Equals(
+                new TimeChoice(new True(), new RandomTime(), new RandomTime())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new TimeChoice(new True(), new RandomTime(), new RandomTime()).Equals(
+                new object()
+            )
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

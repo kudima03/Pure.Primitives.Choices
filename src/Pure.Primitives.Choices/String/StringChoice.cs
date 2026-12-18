@@ -30,6 +30,11 @@ public sealed record StringChoice : IString
         return TextValue.Select(symbol => new Char(symbol)).GetEnumerator();
     }
 
+    public bool Equals(StringChoice? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -25,7 +25,7 @@ Conditional selection types for **Pure** primitives — select between two value
 | `DateTimeChoice` | `IDateTime` | Two `IDateTime` values |
 | `DayOfWeekChoice` | `IDayOfWeek` | Two `IDayOfWeek` values |
 
-All types are `sealed record`s and accept `(IBool condition, T whenTrue, T whenFalse)`.
+All types are `sealed record`s and accept `(IBool condition, T whenTrue, T whenFalse)`. All types implement `Equals`, `GetHashCode` and `ToString` as `throw new NotSupportedException()` — equality and formatting flow through the underlying value, not the wrapper.
 
 ## Design Principles
 

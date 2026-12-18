@@ -22,6 +22,11 @@ public sealed record NumberChoice<T> : INumber<T>
     public T NumberValue =>
         _condition.BoolValue ? _valueOnTrue.NumberValue : _valueOnFalse.NumberValue;
 
+    public bool Equals(NumberChoice<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

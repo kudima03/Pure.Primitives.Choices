@@ -20,6 +20,11 @@ public sealed record BoolChoice : IBool
     public bool BoolValue =>
         _condition.BoolValue ? _valueOnTrue.BoolValue : _valueOnFalse.BoolValue;
 
+    public bool Equals(BoolChoice? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

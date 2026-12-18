@@ -6,6 +6,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** `Equals` now throws `NotSupportedException` on every choice,
+  as `GetHashCode` and `ToString` already did. Previously, two choices holding
+  equal values could silently compare as different. This also affects:
+  - `==` and `!=` between two different instances of the same concrete type:
+    compare the underlying values instead, e.g. `a.NumberValue == b.NumberValue`.
+  - `x == null` on a non-null variable of a concrete type: use `x is null`
+    instead.
+  - APIs that call `Equals` internally, such as `List<T>.Contains`.
+  - Your own records that hold choices and use the generated `Equals`: give
+    them their own `Equals`.
+- **Breaking:** `Pure.Primitives` dependency updated from 3.8.0 to 4.0.0, whose
+  primitives also throw from `Equals`.
+
 ## [1.4.0] — 2026-11-11
 
 ### Added

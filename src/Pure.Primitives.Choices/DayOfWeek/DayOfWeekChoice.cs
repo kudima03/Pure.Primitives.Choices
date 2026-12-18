@@ -26,6 +26,11 @@ public sealed record DayOfWeekChoice : IDayOfWeek
     public INumber<ushort> DayNumberValue =>
         _condition.BoolValue ? _valueOnTrue.DayNumberValue : _valueOnFalse.DayNumberValue;
 
+    public bool Equals(DayOfWeekChoice? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

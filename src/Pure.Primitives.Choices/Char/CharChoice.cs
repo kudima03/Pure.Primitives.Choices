@@ -21,6 +21,11 @@ public sealed record CharChoice : IChar
     public char CharValue =>
         _condition.BoolValue ? _valueOnTrue.CharValue : _valueOnFalse.CharValue;
 
+    public bool Equals(CharChoice? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

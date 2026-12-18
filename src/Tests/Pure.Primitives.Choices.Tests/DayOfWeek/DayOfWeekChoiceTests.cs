@@ -32,6 +32,26 @@ public sealed record DayOfWeekChoiceTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DayOfWeekChoice(new True(), new Monday(), new Tuesday()).Equals(
+                new DayOfWeekChoice(new True(), new Monday(), new Tuesday())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DayOfWeekChoice(new True(), new Monday(), new Tuesday()).Equals(
+                new object()
+            )
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

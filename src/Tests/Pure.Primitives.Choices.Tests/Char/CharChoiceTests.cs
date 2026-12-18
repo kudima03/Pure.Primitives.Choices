@@ -27,6 +27,24 @@ public sealed record CharChoiceTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CharChoice(new True(), new Char('A'), new Char('B')).Equals(
+                new CharChoice(new True(), new Char('A'), new Char('B'))
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new CharChoice(new True(), new Char('A'), new Char('B')).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

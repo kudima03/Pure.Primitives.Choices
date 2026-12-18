@@ -35,6 +35,32 @@ public sealed record NumberChoiceTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NumberChoice<double>(
+                new True(),
+                new Double(1.01),
+                new Double(0.01)
+            ).Equals(
+                new NumberChoice<double>(new True(), new Double(1.01), new Double(0.01))
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NumberChoice<double>(
+                new True(),
+                new Double(1.01),
+                new Double(0.01)
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>
